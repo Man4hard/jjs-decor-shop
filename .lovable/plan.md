@@ -1,0 +1,25 @@
+# WooCommerce store ki nayi website
+
+Aap ke products, prices, stock aur orders WordPress/WooCommerce mein hi rahenge. Main yahan ek nayi, khoobsurat website banaunga jo seedha aap ki store se products dikhaye gi.
+
+## Pehla qadam: store jodna
+- Aap ko chat mein WooCommerce jodne ka card milega.
+- Us mein aap ki store ka link aur WooCommerce ki API key/secret darkar hogi (WooCommerce > Settings > Advanced > REST API se banti hai). Main tareeqa samjha doonga.
+
+## Website ke pages
+- **Home**: bara banner, khaas products, categories, customer ka bharosa dilane wala hissa.
+- **Shop**: tamam products, category filter, search, sorting (qeemat/naye).
+- **Product page**: tasaveer, qeemat, tafseel, stock, "Cart mein daalein".
+- **Cart**: products, tadaad, kul raqam.
+- **Checkout**: customer ko aap ki WooCommerce checkout par bhej diya jayega, taake payment aur order wahin aap ke maujooda tareeqay (COD, card waghera) se hon.
+- **About / Contact** pages.
+
+## Design
+- Design main khud banaunga; aap ke kaam ki qisam ke mutabiq rang aur andaaz.
+- Mobile par khaas tor par acha dikhe ga.
+
+## Technical details
+- WooCommerce REST API (`/products`, `/products/categories`) connector gateway ke zariye server functions se; keys browser mein nahi jayengi.
+- Cart browser storage mein; checkout par WooCommerce ke cart/checkout URL (add-to-cart parameters) par redirect.
+- TanStack routes: `/`, `/shop`, `/product/$slug`, `/cart`, `/about`, `/contact`, har page ka apna head().
+- Agar store abhi khali ho to demo layout ke liye aap ke products aane tak mukhtasar khali-halat ka paigham.
