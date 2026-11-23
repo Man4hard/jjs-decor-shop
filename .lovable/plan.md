@@ -1,4 +1,4 @@
-# WooCommerce store ki nayi website
+# jjsconnect (Home Decore) – WooCommerce store ki nayi website
 
 Aap ke products, prices, stock aur orders WordPress/WooCommerce mein hi rahenge. Main yahan ek nayi, khoobsurat website banaunga jo seedha aap ki store se products dikhaye gi.
 
@@ -32,6 +32,7 @@ Aap ke products, prices, stock aur orders WordPress/WooCommerce mein hi rahenge.
 ## Design ka andaaz (East Crafts jaisa)
 - Garam, lakri jaise rang (brown, cream, halka sunehra), shandaar bara heading font, premium aur saaf look.
 - Upar menu: Home, Products (categories ki list), Services, Contact, About, search aur cart ka nishan.
-- Home: bari tasveer wala banner, "Products dekhein" aur "Free Quote" ke button, bharose ki patti (Pakistan bhar delivery, quality, order par tayyar, behtareen qeemat), "Bestsellers" products, categories, customer reviews, WhatsApp button.
+- Logo/naam: "jjsconnect", neeche chhota likha "Home Decore".
+- Home: bari tasveer wala banner, us ke foran neeche categories (tasveer ke saath, WooCommerce se), phir "Products dekhein" aur "Free Quote" ke button, bharose ki patti (Pakistan bhar delivery, quality, order par tayyar, behtareen qeemat), "Bestsellers" products, categories, customer reviews, WhatsApp button.
 - Qeematen "Rs." mein.
 - Design sirf andaaz mein milta julta hoga, unki tasaveer ya likhai copy nahi hogi.
