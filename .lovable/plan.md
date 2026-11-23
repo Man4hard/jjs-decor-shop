@@ -23,3 +23,8 @@ Aap ke products, prices, stock aur orders WordPress/WooCommerce mein hi rahenge.
 - Cart browser storage mein; checkout par WooCommerce ke cart/checkout URL (add-to-cart parameters) par redirect.
 - TanStack routes: `/`, `/shop`, `/product/$slug`, `/cart`, `/about`, `/contact`, har page ka apna head().
 - Agar store abhi khali ho to demo layout ke liye aap ke products aane tak mukhtasar khali-halat ka paigham.
+
+## Products ki tarteeb aur badlaav
+- Products, categories, qeematen aur tasaveer WordPress mein badlein, website par khud update ho jayengi. Code dobara nahi likhna padega.
+- Products ki tarteeb WooCommerce ki drag-and-drop "Sorting" se tay hogi (`orderby=menu_order`).
+- Home page par woh products dikhenge jin par WooCommerce mein "Featured" laga ho (`featured=true`).
