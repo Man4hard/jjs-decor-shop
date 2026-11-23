@@ -30,7 +30,7 @@ Aap ke products, prices, stock aur orders WordPress/WooCommerce mein hi rahenge.
 - Home page par woh products dikhenge jin par WooCommerce mein "Featured" laga ho (`featured=true`).
 
 ## Design ka andaaz (East Crafts jaisa)
-- Garam, lakri jaise rang (brown, cream, halka sunehra), shandaar bara heading font, premium aur saaf look.
+- Logo wale rang (kaala, sunehra, cream), shandaar bara heading font, premium aur saaf look.
 - Upar menu: Home, Products (categories ki list), Services, Contact, About, search aur cart ka nishan.
 - Logo/naam: "jjsconnect", neeche chhota likha "Home Decore".
 - Home: bari tasveer wala banner, us ke foran neeche categories (tasveer ke saath, WooCommerce se), phir "Products dekhein" aur "Free Quote" ke button, bharose ki patti (Pakistan bhar delivery, quality, order par tayyar, behtareen qeemat), "Bestsellers" products, categories, customer reviews, WhatsApp button.
@@ -38,6 +38,8 @@ Aap ke products, prices, stock aur orders WordPress/WooCommerce mein hi rahenge.
 - Design sirf andaaz mein milta julta hoga, unki tasaveer ya likhai copy nahi hogi.
 
 ## Logo aur tasaveer
-- Aap ki bheji hui tasveer se "jjsconnect" ka logo banaya jayega (do namoone, aap pasand karenge).
-- Logo menu, footer aur browser tab ke chhote nishan mein lagaya jayega.
-- Aap ki tasaveer banner aur jahan munasib ho wahan istemal hongi.
+- Aap ka bheja hua "JJS Decor – Home Decor & Lamps" logo hi istemal hoga.
+- Menu ke liye is ka saaf, chhota version (sirf JJS + DECOR) banaya jayega taake mobile par bhi saaf parha jaye; poora gol logo footer aur About page par.
+- Isi logo se browser tab ka chhota nishan (favicon).
+- Website ke rang logo se liye jayenge: kaala, sunehra (gold) aur cream; lamp ki garam roshni jaisa andaaz.
+- Banner aur categories ke liye home decor aur lamps ki tasaveer banai jayengi, jab tak aap apni tasaveer na dein.
