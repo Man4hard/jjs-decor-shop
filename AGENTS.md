@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Store data (products, categories, orders) comes only from WooCommerce via server functions in `src/lib/store.functions.ts` through the connector gateway; the owner edits catalog in WordPress, so never hardcode catalog. Demo data in `src/lib/demo-store.ts` is shown only while the store is not connected.
+- Checkout creates a Cash-on-Delivery WooCommerce order server-side with product IDs only, so prices always come from WooCommerce, not the browser.
