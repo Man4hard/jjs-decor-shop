@@ -36,3 +36,8 @@ Aap ke products, prices, stock aur orders WordPress/WooCommerce mein hi rahenge.
 - Home: bari tasveer wala banner, us ke foran neeche categories (tasveer ke saath, WooCommerce se), phir "Products dekhein" aur "Free Quote" ke button, bharose ki patti (Pakistan bhar delivery, quality, order par tayyar, behtareen qeemat), "Bestsellers" products, categories, customer reviews, WhatsApp button.
 - Qeematen "Rs." mein.
 - Design sirf andaaz mein milta julta hoga, unki tasaveer ya likhai copy nahi hogi.
+
+## Logo aur tasaveer
+- Aap ki bheji hui tasveer se "jjsconnect" ka logo banaya jayega (do namoone, aap pasand karenge).
+- Logo menu, footer aur browser tab ke chhote nishan mein lagaya jayega.
+- Aap ki tasaveer banner aur jahan munasib ho wahan istemal hongi.
