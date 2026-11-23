@@ -28,3 +28,10 @@ Aap ke products, prices, stock aur orders WordPress/WooCommerce mein hi rahenge.
 - Products, categories, qeematen aur tasaveer WordPress mein badlein, website par khud update ho jayengi. Code dobara nahi likhna padega.
 - Products ki tarteeb WooCommerce ki drag-and-drop "Sorting" se tay hogi (`orderby=menu_order`).
 - Home page par woh products dikhenge jin par WooCommerce mein "Featured" laga ho (`featured=true`).
+
+## Design ka andaaz (East Crafts jaisa)
+- Garam, lakri jaise rang (brown, cream, halka sunehra), shandaar bara heading font, premium aur saaf look.
+- Upar menu: Home, Products (categories ki list), Services, Contact, About, search aur cart ka nishan.
+- Home: bari tasveer wala banner, "Products dekhein" aur "Free Quote" ke button, bharose ki patti (Pakistan bhar delivery, quality, order par tayyar, behtareen qeemat), "Bestsellers" products, categories, customer reviews, WhatsApp button.
+- Qeematen "Rs." mein.
+- Design sirf andaaz mein milta julta hoga, unki tasaveer ya likhai copy nahi hogi.
