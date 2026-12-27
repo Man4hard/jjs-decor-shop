@@ -17,9 +17,9 @@ export async function readStore(): Promise<StoreData> {
   const file = path.join(dataDirectory(), "store.json");
   try {
     const stat = await fs.stat(file);
-    if (stat.size > MAX_BYTES) throw new Error("Catalog bohat bara hai.");
+    if (stat.size > MAX_BYTES) throw new Error("The catalog is too large.");
     const data: StoreData = JSON.parse(await fs.readFile(file, "utf8"));
-    if (!Array.isArray(data.products) || !Array.isArray(data.categories) || data.products.length > 500 || !Number.isInteger(data.revision) || !/^[1-9]\d{7,14}$/.test(data.whatsappNumber)) throw new Error("Catalog file durust nahi hai.");
+    if (!Array.isArray(data.products) || !Array.isArray(data.categories) || data.products.length > 500 || !Number.isInteger(data.revision) || !/^[1-9]\d{7,14}$/.test(data.whatsappNumber)) throw new Error("The catalog file is invalid.");
     return data;
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code === "ENOENT") return initialStore();
@@ -32,16 +32,16 @@ export async function updateStore(revision: number, change: (store: StoreData) =
   const lockPath = path.join(dir, "store.lock");
   let lock;
   try { lock = await fs.open(lockPath, "wx", 0o600); }
-  catch { throw new Error("Ek tabdeeli save ho rahi hai. Dobara koshish karein."); }
+  catch { throw new Error("Another change is being saved. Please try again."); }
   const temp = path.join(dir, `store-${randomUUID()}.tmp`);
   try {
     const store = await readStore();
-    if (store.revision !== revision) throw new Error("Catalog badal chuka hai. Page refresh karke dobara save karein.");
+    if (store.revision !== revision) throw new Error("The catalog has changed. Refresh the page and save again.");
     change(store);
-    if (store.products.length > 500 || store.categories.length > 100) throw new Error("Had: 500 products aur 100 categories.");
+    if (store.products.length > 500 || store.categories.length > 100) throw new Error("Limit: 500 products and 100 categories.");
     store.revision++;
     const contents = JSON.stringify(store);
-    if (Buffer.byteLength(contents) > MAX_BYTES) throw new Error("Catalog bohat bara hai.");
+    if (Buffer.byteLength(contents) > MAX_BYTES) throw new Error("The catalog is too large.");
     await fs.writeFile(temp, contents, { mode: 0o600 });
     await fs.rename(temp, path.join(dir, "store.json"));
     return { ok: true as const };
@@ -57,10 +57,10 @@ export function countedCategories(store: StoreData) {
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 export function applyProduct(store: StoreData, input: ProductEdit) {
   const category = store.categories.find((c) => c.id === input.categoryId);
-  if (!category) throw new Error("Category nahi mili.");
-  if (store.products.some((p) => p.slug === input.slug && p.id !== input.id)) throw new Error("Yeh product link pehle se istemal ho raha hai.");
+  if (!category) throw new Error("Category not found.");
+  if (store.products.some((p) => p.slug === input.slug && p.id !== input.id)) throw new Error("This product link is already in use.");
   const index = input.id === undefined ? -1 : store.products.findIndex((p) => p.id === input.id);
-  if (input.id !== undefined && index < 0) throw new Error("Product nahi mila.");
+  if (input.id !== undefined && index < 0) throw new Error("Product not found.");
   const description = `<p>${escape(input.description).replace(/\n/g, "<br />")}</p>`;
   const product: Product = {
     id: input.id ?? Date.now(), name: input.name, slug: input.slug,

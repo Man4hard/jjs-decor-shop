@@ -32,11 +32,11 @@ export const saveCategory = createServerFn({ method: "POST" }).inputValidator((d
   await requireAdmin();
   return updateStore(data.revision, (store) => {
     const c = data.category;
-    if (store.categories.some((x) => x.slug === c.slug && x.id !== c.id)) throw new Error("Category link pehle se istemal ho raha hai.");
+    if (store.categories.some((x) => x.slug === c.slug && x.id !== c.id)) throw new Error("This category link is already in use.");
     const id = c.id ?? Date.now();
     const category = { id, name: c.name, slug: c.slug, image: "/images/living-room-lamp.jpg", count: 0 };
     const index = store.categories.findIndex((x) => x.id === id);
-    if (c.id && index < 0) throw new Error("Category nahi mili.");
+    if (c.id && index < 0) throw new Error("Category not found.");
     if (index < 0) store.categories.push(category); else store.categories[index] = category;
     store.products = store.products.map((p) => ({ ...p, categories: p.categories.map((x) => x.id === id ? { id, name: c.name, slug: c.slug } : x) }));
   });
@@ -44,7 +44,7 @@ export const saveCategory = createServerFn({ method: "POST" }).inputValidator((d
 export const deleteCategory = createServerFn({ method: "POST" }).inputValidator((d) => z.object({ revision: revisionSchema, id: z.number().int().positive() }).parse(d)).handler(async ({ data }) => {
   await requireAdmin();
   return updateStore(data.revision, (store) => {
-    if (store.products.some((p) => p.categories.some((c) => c.id === data.id))) throw new Error("Pehle is category ke products doosri category mein le jayein.");
+    if (store.products.some((p) => p.categories.some((c) => c.id === data.id))) throw new Error("Move this category's products to another category first.");
     store.categories = store.categories.filter((c) => c.id !== data.id);
   });
 });

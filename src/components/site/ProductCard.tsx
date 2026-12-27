@@ -11,7 +11,7 @@ export function ProductCard({ product }: { product: Product }) {
       <Link to="/product/$slug" params={{ slug: product.slug }} className="relative block aspect-[4/5] overflow-hidden rounded-md bg-muted">
         {img && <img src={img.src} alt={img.alt} loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />}
         {product.onSale && <span className="absolute top-3 left-3 rounded-sm bg-gold px-2 py-0.5 text-xs font-medium text-gold-foreground">Sale</span>}
-        {!product.inStock && <span className="absolute top-3 left-3 rounded-sm bg-ink px-2 py-0.5 text-xs text-ink-foreground">Stock khatam</span>}
+        {!product.inStock && <span className="absolute top-3 left-3 rounded-sm bg-ink px-2 py-0.5 text-xs text-ink-foreground">Out of stock</span>}
       </Link>
       <div className="mt-3 space-y-1">
         <p className="text-xs tracking-wider text-muted-foreground uppercase">{product.categories[0]?.name}</p>
@@ -22,10 +22,10 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
         <button
           disabled={!product.inStock}
-          onClick={() => { add(product); toast.success(`${product.name} cart mein daal diya`); }}
+          onClick={() => { add(product); toast.success(`${product.name} added to cart`); }}
           className="mt-2 w-full rounded-md border border-primary py-2 text-sm transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-40"
         >
-          Cart mein daalein
+          Add to cart
         </button>
       </div>
     </div>

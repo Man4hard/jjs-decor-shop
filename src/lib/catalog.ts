@@ -29,14 +29,14 @@ const mk = (
 });
 
 export const products: Product[] = [
-  mk(101, "Brass Dome Pendant Lamp", 12500, lamps, "Peetal ki chamak wala pendant lamp jo dining table ya lounge ko garam roshni deta hai.", { sale: 10900, featured: true }),
-  mk(102, "Ivory Ceramic Vase", 3800, vases, "Haath se bana ivory ceramic vase, taaza ya sookhe phoolon ke liye.", { featured: true }),
-  mk(103, "Gold Leaf Wall Art", 7200, wall, "Sunehri patton wala wall art jo sada deewar ko shaandar bana deta hai.", { featured: true }),
-  mk(104, "Velvet Olive Cushion", 2200, cushions, "Naram velvet ka olive cushion, sofa aur bed dono ke liye.", { featured: true }),
-  mk(105, "Marble Table Lamp", 9500, lamps, "Asli marble base wala table lamp, side table ke liye behtareen."),
-  mk(106, "Matte Black Bud Vase", 1900, vases, "Chhota matte black vase, ek do tehniyon ke liye.", { sale: 1600 }),
-  mk(107, "Abstract Canvas Duo", 8800, wall, "Do canvas ka abstract set, lounge ya bedroom ki deewar ke liye."),
-  mk(108, "Linen Throw Cushion", 2600, cushions, "Qudrati linen ka halka cushion, har rang ke sofa ke saath jachta hai."),
+  mk(101, "Brass Dome Pendant Lamp", 12500, lamps, "A polished brass pendant lamp that casts warm light over your dining table or lounge.", { sale: 10900, featured: true }),
+  mk(102, "Ivory Ceramic Vase", 3800, vases, "A handcrafted ivory ceramic vase for fresh or dried flowers.", { featured: true }),
+  mk(103, "Gold Leaf Wall Art", 7200, wall, "Gold leaf wall art that turns a plain wall into an elegant focal point.", { featured: true }),
+  mk(104, "Velvet Olive Cushion", 2200, cushions, "A soft olive velvet cushion for your sofa or bed.", { featured: true }),
+  mk(105, "Marble Table Lamp", 9500, lamps, "A table lamp with a genuine marble base, perfect for a side table."),
+  mk(106, "Matte Black Bud Vase", 1900, vases, "A small matte black vase for one or two stems.", { sale: 1600 }),
+  mk(107, "Abstract Canvas Duo", 8800, wall, "A set of two abstract canvases for your lounge or bedroom wall."),
+  mk(108, "Linen Throw Cushion", 2600, cushions, "A light natural linen cushion that complements sofas of every colour."),
 ];
 
 export const categories: Category[] = [lamps, vases, wall, cushions].map((c) => ({

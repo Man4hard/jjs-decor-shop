@@ -35,8 +35,8 @@ export const Route = createFileRoute("/product/$slug")({
   },
   notFoundComponent: () => (
     <div className="py-24 text-center">
-      <h1 className="text-4xl">Product nahi mila</h1>
-      <Link to="/shop" search={{ category: undefined, q: undefined, sort: undefined }} className="mt-4 inline-block underline">Shop par wapas jayein</Link>
+      <h1 className="text-4xl">Product not found</h1>
+      <Link to="/shop" search={{ category: undefined, q: undefined, sort: undefined }} className="mt-4 inline-block underline">Back to shop</Link>
     </div>
   ),
   component: ProductPage,
@@ -72,20 +72,20 @@ function ProductPage() {
           <span className="text-2xl font-medium">{formatRs(p.price)}</span>
           {p.onSale && <span className="text-muted-foreground line-through">{formatRs(p.regularPrice)}</span>}
         </div>
-        <p className={`mt-2 text-sm ${p.inStock ? "text-foreground/70" : "text-destructive"}`}>{p.inStock ? "Stock mein maujood" : "Filhaal stock khatam"}</p>
+        <p className={`mt-2 text-sm ${p.inStock ? "text-foreground/70" : "text-destructive"}`}>{p.inStock ? "In stock" : "Out of stock"}</p>
         <div className="prose mt-6 text-sm text-foreground/80" dangerouslySetInnerHTML={{ __html: p.shortDescription }} />
         <div className="mt-8 flex gap-3">
           <div className="flex items-center rounded-md border">
-            <button aria-label="Kam" className="p-3" onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus className="size-4" /></button>
+            <button aria-label="Decrease quantity" className="p-3" onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus className="size-4" /></button>
             <span className="w-8 text-center">{qty}</span>
-            <button aria-label="Zyada" className="p-3" onClick={() => setQty((q) => q + 1)}><Plus className="size-4" /></button>
+            <button aria-label="Increase quantity" className="p-3" onClick={() => setQty((q) => q + 1)}><Plus className="size-4" /></button>
           </div>
-          <button disabled={!p.inStock} onClick={() => { add(p, qty); toast.success("Cart mein daal diya"); }} className="flex-1 rounded-md bg-primary py-3 text-sm font-medium text-primary-foreground disabled:opacity-40">Cart mein daalein</button>
+          <button disabled={!p.inStock} onClick={() => { add(p, qty); toast.success("Added to cart"); }} className="flex-1 rounded-md bg-primary py-3 text-sm font-medium text-primary-foreground disabled:opacity-40">Add to cart</button>
         </div>
-        <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Assalam o Alaikum, mujhe "${p.name}" ke baare mein maloomat chahiye.`)}`} target="_blank" rel="noreferrer" className="mt-3 block rounded-md border border-gold py-3 text-center text-sm">WhatsApp par poochein</a>
+        <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello, I would like more information about "${p.name}".`)}`} target="_blank" rel="noreferrer" className="mt-3 block rounded-md border border-gold py-3 text-center text-sm">Ask on WhatsApp</a>
         {strip(p.description) && (
           <div className="mt-10 border-t pt-6">
-            <h2 className="text-2xl font-semibold">Tafseel</h2>
+            <h2 className="text-2xl font-semibold">Details</h2>
             <div className="mt-3 space-y-3 text-sm text-foreground/80" dangerouslySetInnerHTML={{ __html: p.description }} />
           </div>
         )}

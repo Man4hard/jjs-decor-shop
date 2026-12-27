@@ -33,7 +33,7 @@ export function Header() {
         Delivery all over Pakistan · Cash on Delivery
       </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-20">
-        <button className="md:hidden" aria-label="Menu kholein" onClick={() => setOpen(true)}><Menu className="size-6" /></button>
+        <button className="md:hidden" aria-label="Open menu" onClick={() => setOpen(true)}><Menu className="size-6" /></button>
         <Link to="/" className="flex items-center gap-2.5">
           <img src={"/images/jjs-decor-logo.jpg"} alt="JJS Decor logo" className="size-11 rounded-full object-cover md:size-14" />
           <span className="leading-none">
@@ -58,7 +58,7 @@ export function Header() {
       </div>
       {searchOpen && (
         <form onSubmit={submit} className="mx-auto flex max-w-7xl gap-2 px-4 pb-3">
-          <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Products talaash karein…" className="h-11 flex-1 rounded-md border bg-card px-3 text-sm outline-none focus:ring-2 focus:ring-ring" />
+          <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products…" className="h-11 flex-1 rounded-md border bg-card px-3 text-sm outline-none focus:ring-2 focus:ring-ring" />
           <button className="rounded-md bg-primary px-4 text-sm text-primary-foreground">Search</button>
         </form>
       )}
@@ -66,7 +66,7 @@ export function Header() {
         <div className="fixed inset-0 z-50 bg-background md:hidden">
           <div className="flex h-16 items-center justify-between border-b px-4">
             <span className="font-display text-2xl">jjsconnect</span>
-            <button aria-label="Band karein" onClick={() => setOpen(false)}><X className="size-6" /></button>
+            <button aria-label="Close menu" onClick={() => setOpen(false)}><X className="size-6" /></button>
           </div>
           <div className="space-y-1 p-4">
             {nav.map((n) => (

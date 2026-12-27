@@ -5,9 +5,9 @@ export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       { title: "Services — jjsconnect" },
-      { name: "description", content: "Interior styling mashwara, gift packing aur bulk orders." },
+      { name: "description", content: "Interior styling advice, gift wrapping and bulk orders." },
       { property: "og:title", content: "Services — jjsconnect" },
-      { property: "og:description", content: "Interior styling mashwara, gift packing aur bulk orders." },
+      { property: "og:description", content: "Interior styling advice, gift wrapping and bulk orders." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -16,14 +16,14 @@ export const Route = createFileRoute("/services")({
 });
 
 const items = [
-  { icon: Lamp, t: "Styling mashwara", d: "Apne kamre ki tasveer bhejein, hum batayenge kaunse lamps aur decor jachenge." },
-  { icon: Gift, t: "Gift packing", d: "Shaadi, housewarming ya Eid ke liye khoobsurat gift packing." },
-  { icon: Package, t: "Bulk aur office orders", d: "Offices, cafes aur restaurants ke liye khaas qeemat par bulk orders." },
+  { icon: Lamp, t: "Styling advice", d: "Send us a photo of your room and we will recommend lamps and decor to suit it." },
+  { icon: Gift, t: "Gift wrapping", d: "Beautiful gift wrapping for weddings, housewarmings and Eid." },
+  { icon: Package, t: "Bulk and office orders", d: "Bulk orders at special prices for offices, cafés and restaurants." },
 ];
 function Page() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-center text-5xl font-semibold">Hamari services</h1>
+      <h1 className="text-center text-5xl font-semibold">Our services</h1>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {items.map((i) => (
           <div key={i.t} className="rounded-md border bg-card p-8">

@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
           <img src={"/images/jjs-decor-logo.jpg"} alt="JJS Decor logo" className="size-28 rounded-full object-cover" />
-          <p className="mt-4 max-w-sm text-sm text-ink-foreground/70">Lamps, vases aur home decor jo aap ke ghar ko garam aur shandaar banaye. Pakistan bhar mein delivery.</p>
+          <p className="mt-4 max-w-sm text-sm text-ink-foreground/70">Lamps, vases and home decor to bring warmth and elegance to your home. Delivery across Pakistan.</p>
         </div>
         <div>
           <h4 className="mb-3 text-lg text-gold">Pages</h4>
@@ -20,9 +20,9 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className="mb-3 text-lg text-gold">Rabta</h4>
+          <h4 className="mb-3 text-lg text-gold">Contact</h4>
           <ul className="space-y-2 text-sm text-ink-foreground/80">
-            <li><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer">WhatsApp par baat karein</a></li>
+            <li><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer">Chat on WhatsApp</a></li>
             <li>Pakistan</li>
           </ul>
         </div>

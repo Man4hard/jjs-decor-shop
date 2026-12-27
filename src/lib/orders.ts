@@ -11,8 +11,8 @@ export type Order = Omit<OrderInput, "items"> & { number: string; total: number;
 export function buildOrder(input: OrderInput, catalog: Product[], number: string): Order {
   const lines = input.items.map((i): OrderLine => {
     const p = catalog.find((x) => x.id === i.productId);
-    if (!p) throw new Error("Cart mein ek product ab dastiyab nahi hai. Cart dobara dekhein.");
-    if (!p.inStock) throw new Error(`"${p.name}" ka stock khatam ho gaya hai.`);
+    if (!p) throw new Error("A product in your cart is no longer available. Please review your cart.");
+    if (!p.inStock) throw new Error(`"${p.name}" is out of stock.`);
     return { productId: p.id, name: p.name, price: p.price, quantity: i.quantity };
   });
   const { items: _items, ...customer } = input;
@@ -21,14 +21,14 @@ export function buildOrder(input: OrderInput, catalog: Product[], number: string
 
 export function orderMessage(o: Order) {
   return [
-    `Naya order #${o.number}`,
+    `New order #${o.number}`,
     ...o.lines.map((l) => `• ${l.name} x ${l.quantity} = ${formatRs(l.price * l.quantity)}`),
-    `Kul: ${formatRs(o.total)} (Cash on Delivery)`,
+    `Total: ${formatRs(o.total)} (Cash on Delivery)`,
     "",
-    `Naam: ${o.name}`,
+    `Name: ${o.name}`,
     `Phone: ${o.phone}`,
     ...(o.email ? [`Email: ${o.email}`] : []),
     `Address: ${o.address}, ${o.city}`,
-    ...(o.notes ? [`Hidayat: ${o.notes}`] : []),
+    ...(o.notes ? [`Instructions: ${o.notes}`] : []),
   ].join("\n");
 }

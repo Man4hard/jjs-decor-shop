@@ -33,7 +33,7 @@ describe("owner admin", () => {
   });
   it("rejects stale saves instead of overwriting newer edits", async () => {
     await updateStore(0, (s) => { s.whatsappNumber = "923346606665"; });
-    await expect(updateStore(0, (s) => { s.whatsappNumber = "441234567890"; })).rejects.toThrow("Catalog badal");
+    await expect(updateStore(0, (s) => { s.whatsappNumber = "441234567890"; })).rejects.toThrow("The catalog has changed");
     expect((await readStore()).whatsappNumber).toBe("923346606665");
   });
   it("allows adding and deleting catalog products", async () => {

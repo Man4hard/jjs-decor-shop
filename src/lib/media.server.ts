@@ -7,10 +7,10 @@ export function imageExtension(bytes: Uint8Array) {
   if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "jpg";
   if (Buffer.from(bytes.slice(0, 8)).equals(Buffer.from([137,80,78,71,13,10,26,10]))) return "png";
   if (Buffer.from(bytes.slice(0,4)).toString() === "RIFF" && Buffer.from(bytes.slice(8,12)).toString() === "WEBP") return "webp";
-  throw new Error("Sirf JPG, PNG ya WebP tasveer dein.");
+  throw new Error("Please provide a JPG, PNG or WebP image.");
 }
 export async function saveImage(bytes: Uint8Array) {
-  if (!bytes.length || bytes.length > 2 * 1024 * 1024) throw new Error("Tasveer 2 MB se chhoti honi chahiye.");
+  if (!bytes.length || bytes.length > 2 * 1024 * 1024) throw new Error("The image must be smaller than 2 MB.");
   const extension = imageExtension(bytes);
   const dir = path.join(dataDirectory(), "images");
   await fs.mkdir(dir, { recursive: true, mode: 0o700 });

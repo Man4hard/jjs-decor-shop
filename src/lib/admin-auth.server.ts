@@ -22,11 +22,11 @@ export async function isAdmin() {
   return session.data.passwordHash === passwordHash(expectedPassword()).toString("hex");
 }
 export async function requireAdmin() {
-  if (!await isAdmin()) throw new Error("Pehle admin password se sign in karein.");
+  if (!await isAdmin()) throw new Error("Please sign in with the admin password first.");
 }
 export async function signInAdmin(password: string) {
-  if (!adminConfigured()) return { ok: false as const, message: "Hosting par ADMIN_PASSWORD (12+ harf) aur ADMIN_SESSION_SECRET (32+ harf) set karein." };
-  if (!passwordMatches(password, expectedPassword())) return { ok: false as const, message: "Password durust nahi hai." };
+  if (!adminConfigured()) return { ok: false as const, message: "Set ADMIN_PASSWORD (12+ characters) and ADMIN_SESSION_SECRET (32+ characters) on your hosting." };
+  if (!passwordMatches(password, expectedPassword())) return { ok: false as const, message: "Incorrect password." };
   const session = await adminSession();
   await session.update({ passwordHash: passwordHash(expectedPassword()).toString("hex") });
   return { ok: true as const };

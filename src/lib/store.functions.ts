@@ -48,8 +48,8 @@ export const placeOrder = createServerFn({ method: "POST" })
         quantity: Math.min(Math.max(Math.trunc(Number(i.quantity)) || 1, 1), 99),
       })).filter((i) => i.productId > 0),
     };
-    if (!out.name || !out.phone || !out.address || !out.city) throw new Error("Naam, phone, address aur shehar zaroori hain.");
-    if (out.items.length === 0) throw new Error("Cart khali hai.");
+    if (!out.name || !out.phone || !out.address || !out.city) throw new Error("Name, phone, address and city are required.");
+    if (out.items.length === 0) throw new Error("Your cart is empty.");
     return out;
   })
   .handler(async ({ data }) => {
