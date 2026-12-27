@@ -25,4 +25,4 @@ export function formatRs(n: number) {
   return "Rs." + Math.round(n).toLocaleString("en-PK");
 }
 
-export const WHATSAPP_NUMBER = "923000000000";
+export const WHATSAPP_NUMBER = "923346606665";
