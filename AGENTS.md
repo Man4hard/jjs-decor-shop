@@ -30,5 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Store data (products, categories, orders) comes only from WooCommerce via server functions in `src/lib/store.functions.ts` through the connector gateway; the owner edits catalog in WordPress, so never hardcode catalog. Demo data in `src/lib/demo-store.ts` is shown only while the store is not connected.
-- Checkout creates a Cash-on-Delivery WooCommerce order server-side with product IDs only, so prices always come from WooCommerce, not the browser.
+- No WordPress/WooCommerce and no external backend: the catalog lives in `src/lib/catalog.ts` and is served by `src/lib/store.functions.ts`, because the owner self-hosts on shared Node.js hosting without a database.
+- The site must run on a plain Node.js host (`bun run build:node`, started by `app.cjs`): no Lovable-hosted asset URLs (images go in `public/images`), no connector gateway or Lovable-only services at runtime.
+- Checkout sends product IDs only; `buildOrder` in `src/lib/orders.ts` prices the order from the catalog, never from the browser.

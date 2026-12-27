@@ -6,6 +6,7 @@ export type Product = {
   price: number;
   regularPrice: number;
   onSale: boolean;
+  featured: boolean;
   images: { src: string; alt: string }[];
   categories: { id: number; name: string; slug: string }[];
   shortDescription: string;

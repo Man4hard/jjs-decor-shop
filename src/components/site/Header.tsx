@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { categoriesQuery } from "@/lib/queries";
-import logo from "@/assets/jjs-decor-logo.jpg.asset.json";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -36,7 +35,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-20">
         <button className="md:hidden" aria-label="Menu kholein" onClick={() => setOpen(true)}><Menu className="size-6" /></button>
         <Link to="/" className="flex items-center gap-2.5">
-          <img src={logo.url} alt="JJS Decor logo" className="size-11 rounded-full object-cover md:size-14" />
+          <img src={"/images/jjs-decor-logo.jpg"} alt="JJS Decor logo" className="size-11 rounded-full object-cover md:size-14" />
           <span className="leading-none">
             <span className="block font-display text-2xl font-semibold tracking-wide md:text-3xl">jjsconnect</span>
             <span className="block text-[10px] tracking-[0.35em] text-gold uppercase">Home Decore</span>

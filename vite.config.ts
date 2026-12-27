@@ -9,7 +9,11 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// `bun run build:node` builds a plain Node.js server (.output/) for the owner's own hosting.
+const nodeHost = process.env["HOST_TARGET"] === "node";
+
 export default defineConfig({
+  ...(nodeHost ? { nitro: { preset: "node-server" } } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

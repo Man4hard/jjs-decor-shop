@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import logo from "@/assets/jjs-decor-logo.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -18,7 +17,7 @@ export const Route = createFileRoute("/about")({
 function Page() {
   return (
     <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-2">
-      <img src={logo.url} alt="JJS Decor logo" className="mx-auto w-full max-w-sm rounded-full" />
+      <img src={"/images/jjs-decor-logo.jpg"} alt="JJS Decor logo" className="mx-auto w-full max-w-sm rounded-full" />
       <div>
         <p className="text-xs tracking-[0.3em] text-gold uppercase">Hamari kahani</p>
         <h1 className="mt-2 text-5xl font-semibold">Har ghar mein garam roshni</h1>

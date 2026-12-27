@@ -31,8 +31,3 @@ export function ProductCard({ product }: { product: Product }) {
     </div>
   );
 }
-
-export function NotConnectedNote({ connected }: { connected: boolean }) {
-  if (connected) return null;
-  return <p className="mx-auto max-w-7xl px-4 pt-4 text-center text-xs text-muted-foreground">Yeh namoone ke products hain — store judte hi aap ke asal products nazar aayenge.</p>;
-}

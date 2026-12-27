@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { categoriesQuery, productsQuery } from "@/lib/queries";
-import { NotConnectedNote, ProductCard } from "@/components/site/ProductCard";
+import { ProductCard } from "@/components/site/ProductCard";
 import type { ProductQuery } from "@/lib/store-types";
 
 type Sort = NonNullable<ProductQuery["sort"]>;
@@ -62,7 +62,6 @@ function Shop() {
           {data.products.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       )}
-      <NotConnectedNote connected={data.connected} />
     </div>
   );
 }

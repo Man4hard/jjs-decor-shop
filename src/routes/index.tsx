@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { BadgeCheck, Sparkles, Tag, Truck } from "lucide-react";
-import hero from "@/assets/living-room-lamp.jpg.asset.json";
 import { categoriesQuery, productsQuery } from "@/lib/queries";
-import { NotConnectedNote, ProductCard } from "@/components/site/ProductCard";
+import { ProductCard } from "@/components/site/ProductCard";
 
 const featured = { featured: true, perPage: 8 } as const;
 
@@ -39,7 +38,7 @@ function Home() {
   return (
     <>
       <section className="relative isolate overflow-hidden">
-        <img src={hero.url} alt="Garam roshni wala sajaya hua living room" className="absolute inset-0 -z-10 size-full object-cover" />
+        <img src="/images/living-room-lamp.jpg" fetchPriority="high" alt="Garam roshni wala sajaya hua living room" className="absolute inset-0 -z-10 size-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/85 via-ink/50 to-transparent" />
         <div className="mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-center px-4 py-20 text-ink-foreground">
           <p className="text-xs tracking-[0.35em] text-gold uppercase">Home Decor & Lamps</p>
@@ -92,7 +91,6 @@ function Home() {
           {prods.products.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       </section>
-      <NotConnectedNote connected={prods.connected} />
 
       <section className="mx-auto mt-20 max-w-5xl px-4 text-center">
         <div className="gold-rule mx-auto w-40" />

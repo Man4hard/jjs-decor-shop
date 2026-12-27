@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { placeOrder } from "@/lib/store.functions";
-import { formatRs } from "@/lib/store-types";
+import { formatRs, WHATSAPP_NUMBER } from "@/lib/store-types";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -26,14 +26,16 @@ function CartPage() {
   const order = useServerFn(placeOrder);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<{ number: string; total: number } | null>(null);
+  const [done, setDone] = useState<{ number: string; total: number; message: string } | null>(null);
 
   if (done) {
     return (
       <div className="mx-auto max-w-lg px-4 py-24 text-center">
         <h1 className="text-5xl font-semibold">Shukriya!</h1>
-        <p className="mt-4 text-foreground/80">Aap ka order #{done.number} mil gaya hai. Kul raqam {formatRs(done.total)} — delivery par ada karein. Hum jald rabta karenge.</p>
-        <Link to="/shop" search={{ category: undefined, q: undefined, sort: undefined }} className="mt-8 inline-block rounded-md bg-primary px-6 py-3 text-sm text-primary-foreground">Mazeed shopping</Link>
+        <p className="mt-4 text-foreground/80">Aap ka order #{done.number} tayyar hai. Kul raqam {formatRs(done.total)} — delivery par ada karein.</p>
+        <p className="mt-2 font-medium">Order pakka karne ke liye neeche button daba kar WhatsApp par bhej dein.</p>
+        <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(done.message)}`} target="_blank" rel="noreferrer" className="mt-6 block rounded-md bg-gold px-6 py-3 text-sm font-medium text-gold-foreground">WhatsApp par order bhejein</a>
+        <Link to="/shop" search={{ category: undefined, q: undefined, sort: undefined }} className="mt-4 inline-block text-sm underline underline-offset-4">Mazeed shopping</Link>
       </div>
     );
   }

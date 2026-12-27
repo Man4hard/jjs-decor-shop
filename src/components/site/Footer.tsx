@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/jjs-decor-logo.jpg.asset.json";
 import { WHATSAPP_NUMBER } from "@/lib/store-types";
 
 export function Footer() {
@@ -7,7 +6,7 @@ export function Footer() {
     <footer className="mt-24 bg-ink text-ink-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
-          <img src={logo.url} alt="JJS Decor logo" className="size-28 rounded-full object-cover" />
+          <img src={"/images/jjs-decor-logo.jpg"} alt="JJS Decor logo" className="size-28 rounded-full object-cover" />
           <p className="mt-4 max-w-sm text-sm text-ink-foreground/70">Lamps, vases aur home decor jo aap ke ghar ko garam aur shandaar banaye. Pakistan bhar mein delivery.</p>
         </div>
         <div>
