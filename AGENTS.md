@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- No WordPress/WooCommerce and no external backend: the catalog lives in `src/lib/catalog.ts` and is served by `src/lib/store.functions.ts`, because the owner self-hosts on shared Node.js hosting without a database.
+- No WordPress/WooCommerce or external backend: `src/lib/catalog.ts` seeds the catalog; `catalog.server.ts` persists admin edits and settings atomically in the Node host's private data directory, so changes survive restarts and code updates.
+- The owner admin uses a server-verified environment password and encrypted expiring cookie; protect each mutation and invalidate sessions when the password changes, because the owner does not need user accounts or profiles.
 - The site must run on a plain Node.js host (`bun run build:node`, started by `app.cjs`): no Lovable-hosted asset URLs (images go in `public/images`), no connector gateway or Lovable-only services at runtime.
 - Checkout sends product IDs only; `buildOrder` in `src/lib/orders.ts` prices the order from the catalog, never from the browser.

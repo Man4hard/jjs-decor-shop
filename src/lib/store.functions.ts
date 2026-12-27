@@ -1,12 +1,14 @@
 import { createServerFn } from "@tanstack/react-start";
-import { categories, products } from "./catalog";
+import { countedCategories, readStore } from "./catalog.server";
 import { buildOrder, orderMessage, type OrderInput } from "./orders";
 import { saveOrderToFile } from "./orders.server";
 import type { Category, Product, ProductQuery } from "./store-types";
 
 export const getCategories = createServerFn({ method: "GET" }).handler(
-  async (): Promise<{ categories: Category[] }> => ({ categories }),
+  async (): Promise<{ categories: Category[] }> => ({ categories: countedCategories(await readStore()) }),
 );
+
+export const getSiteSettings = createServerFn({ method: "GET" }).handler(async () => ({ whatsappNumber: (await readStore()).whatsappNumber }));
 
 export const getProducts = createServerFn({ method: "GET" })
   .inputValidator((q: ProductQuery) => ({
@@ -17,6 +19,7 @@ export const getProducts = createServerFn({ method: "GET" })
     perPage: Math.min(Math.max(Number(q.perPage) || 24, 1), 100),
   }))
   .handler(async ({ data }): Promise<{ products: Product[] }> => {
+    const { products } = await readStore();
     const search = data.search?.toLowerCase();
     let list = products.filter(
       (p) =>
@@ -32,7 +35,7 @@ export const getProducts = createServerFn({ method: "GET" })
 
 export const getProduct = createServerFn({ method: "GET" })
   .inputValidator((d: { slug: string }) => ({ slug: String(d.slug).slice(0, 200) }))
-  .handler(async ({ data }): Promise<Product | null> => products.find((p) => p.slug === data.slug) ?? null);
+  .handler(async ({ data }): Promise<Product | null> => (await readStore()).products.find((p) => p.slug === data.slug) ?? null);
 
 export const placeOrder = createServerFn({ method: "POST" })
   .inputValidator((d: OrderInput) => {
@@ -51,6 +54,7 @@ export const placeOrder = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const number = `JJS-${Date.now().toString(36).toUpperCase()}`;
+    const { products } = await readStore();
     const order = buildOrder(data, products, number);
     await saveOrderToFile(order);
     return { number: order.number, total: order.total, message: orderMessage(order) };

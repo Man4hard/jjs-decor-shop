@@ -4,7 +4,8 @@ import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { placeOrder } from "@/lib/store.functions";
-import { formatRs, WHATSAPP_NUMBER } from "@/lib/store-types";
+import { formatRs } from "@/lib/store-types";
+import { useWhatsAppNumber } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/cart")({
 });
 
 function CartPage() {
+  const WHATSAPP_NUMBER = useWhatsAppNumber();
   const cart = useCart();
   const order = useServerFn(placeOrder);
   const [busy, setBusy] = useState(false);

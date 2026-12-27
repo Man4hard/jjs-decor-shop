@@ -5,7 +5,8 @@ import { toast } from "sonner";
 import { Minus, Plus } from "lucide-react";
 import { productQuery } from "@/lib/queries";
 import { useCart } from "@/lib/cart";
-import { formatRs, WHATSAPP_NUMBER } from "@/lib/store-types";
+import { formatRs } from "@/lib/store-types";
+import { useWhatsAppNumber } from "@/lib/whatsapp";
 
 const strip = (h: string) => h.replace(/<[^>]+>/g, "").trim();
 
@@ -42,6 +43,7 @@ export const Route = createFileRoute("/product/$slug")({
 });
 
 function ProductPage() {
+  const WHATSAPP_NUMBER = useWhatsAppNumber();
   const { slug } = Route.useParams();
   const { data: p } = useSuspenseQuery(productQuery(slug));
   const { add } = useCart();

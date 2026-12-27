@@ -1,3 +1,4 @@
 # Open tasks
 
-- Add the owner’s product-management admin page and editable WhatsApp number. Waiting for the answer about admin profiles/accounts before implementing sign-in.
+- Add password-only owner sign-in, product/category management, photo uploads and editable WhatsApp number on the owner's Node.js host.
+- Check admin changes, access protection, storefront and order prices; prepare an updated hosting archive.

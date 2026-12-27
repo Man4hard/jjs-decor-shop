@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { WHATSAPP_NUMBER } from "@/lib/store-types";
+import { useWhatsAppNumber } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -16,6 +16,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Page() {
+  const WHATSAPP_NUMBER = useWhatsAppNumber();
   const send = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
